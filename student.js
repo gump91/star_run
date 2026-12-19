@@ -27,7 +27,9 @@
   let lockRefreshTimer = null;
 
   function isPinRequired() {
-    return state.schoolInfo.requireStudentPin !== false;
+    // 학생용 PIN 기능은 일시적으로 비활성화 (다시 켜려면 아래 줄을 원래대로 복구)
+    // return state.schoolInfo.requireStudentPin !== false;
+    return false;
   }
 
   function isVerified() {
