@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>별하람초 아침운동장 - 학생 개인 입력</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .student-page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .student-hero {
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .student-hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .student-hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .hero-pay-box {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 12px 18px;
+      border-radius: 14px;
+      text-align: right;
+    }
+
+    .hero-pay-label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .hero-pay-value {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .activity-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .activity-choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 10px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .activity-choice-btn:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .activity-choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .activity-choice-icon {
+      font-size: 28px;
+    }
+
+    .activity-choice-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .activity-choice-rule {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pay-preview-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--gold-soft);
+      border-radius: 12px;
+      color: #92400e;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .pay-preview-amount {
+      font-size: 22px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .student-actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .student-actions-row .btn-primary {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      font-size: 16px;
+    }
+
+    .sync-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .search-result-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .search-result-chip {
+      padding: 8px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .search-result-chip:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+    }
+
+    .search-result-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .selected-student-banner {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pin-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .pin-box label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pin-row .input {
+      max-width: 160px;
+      font-size: 22px;
+      letter-spacing: 8px;
+      text-align: center;
+    }
+
+    .pin-message {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dc2626;
+      min-height: 18px;
+    }
+
+    .session-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #047857;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .locked-card {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .activity-btn-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-pay-box {
+        width: 100%;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="student-page">
+    <div class="student-hero">
+      <div>
+        <h1 id="stuHeroTitle">⭐ 별하람초 아침운동장 개인 기록</h1>
+        <p id="stuHeroSubtitle">오늘 운동장에서 한 활동을 입력하고 별하람 PAY를 모아보세요!</p>
+      </div>
+      <div class="hero-pay-box">
+        <div class="hero-pay-label">내가 모은 별하람 PAY</div>
+        <div class="hero-pay-value" id="stuCurrentPay">0 PAY</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>1. 이름 검색으로 본인 확인 및 날짜 선택</h3>
+        <a href="index.html" class="btn btn-outline btn-sm">선생님 관리화면으로 이동</a>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="stuSearchInput">이름 검색 (필수)</label>
+          <input type="text" id="stuSearchInput" class="input" placeholder="이름 입력 (예: 김하람, 김선생님)" />
+        </div>
+        <div class="form-group">
+          <label for="stuClassFilter">학급 필터 (선택)</label>
+          <select id="stuClassFilter" class="input"></select>
+        </div>
+        <div class="form-group">
+          <label for="stuDateInput">활동 날짜</label>
+          <input type="date" id="stuDateInput" class="input" />
+        </div>
+      </div>
+
+      <div id="stuSearchResults" class="search-result-list"></div>
+      <div id="stuSelectedBanner" class="selected-student-banner">이름을 검색하거나 아래 목록에서 본인을 선택해 주세요.</div>
+
+      <div id="stuPinBox" class="pin-box" hidden>
+        <label for="stuPinInput">🔒 본인 확인: 선생님께 받은 PIN 4자리를 입력하세요</label>
+        <div class="pin-row">
+          <input type="password" id="stuPinInput" class="input" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="●●●●" />
+          <button type="button" class="btn btn-primary" id="stuPinConfirmBtn">확인</button>
+        </div>
+        <div id="stuPinMessage" class="pin-message"></div>
+      </div>
+
+      <div id="stuSessionBar" class="session-bar" hidden>
+        <span>✅ 본인 확인 완료 · 3분 동안 사용하지 않으면 자동으로 나가집니다.</span>
+        <button type="button" class="btn btn-outline btn-sm" id="stuLogoutBtn">다 했어요 (나가기)</button>
+      </div>
+    </div>
+
+    <div class="card mt-20" id="stuInputCard">
+      <div class="card-header">
+        <h3>2. 오늘 활동 체력내용 & 수치 입력</h3>
+        <span class="badge badge-blue" id="stuRuleBadge">활동 선택</span>
+      </div>
+
+      <div class="activity-btn-grid" id="stuActivityButtons"></div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="stuValueInput">활동 수치 (<span id="stuUnitLabel">분</span>)</label>
+          <input type="number" id="stuValueInput" class="input" min="1" step="1" placeholder="예: 5" />
+        </div>
+        <div class="form-group">
+          <label for="stuNoteInput">활동 상세 / 메모 (기타 활동 시 적어주세요)</label>
+          <input type="text" id="stuNoteInput" class="input" placeholder="예: 친구와 피구 20분" />
+        </div>
+      </div>
+
+      <div class="pay-preview-banner">
+        <div>
+          <div>이번 활동 예상 결과 (학년별 기준 자동 적용)</div>
+          <div id="stuStampGuide" style="font-size:12px;font-weight:600;margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="stuPreviewStamp"></span>
+          <span class="pay-preview-amount" id="stuPreviewPay">+0 PAY</span>
+        </div>
+      </div>
+
+      <div class="student-actions-row">
+        <button class="btn btn-primary" id="stuSubmitBtn">⭐ 활동 기록하고 별하람 PAY 받기</button>
+        <button class="btn btn-outline" id="stuExportBtn">📤 선생님께 제출용 파일 저장 (.json)</button>
+      </div>
+      <p class="sync-note">
+        같은 PC/태블릿에서는 저장 즉시 선생님 관리프로그램(index.html)에 자동 반영됩니다. 다른 기기에서 입력한 경우 제출용 파일을 저장해 선생님께 전달하세요.
+      </p>
+    </div>
+
+    <div class="card mt-20">
+      <div class="card-header">
+        <h3>3. 하루하루 활동 스탬프판 (최근 14일)</h3>
+        <span class="badge badge-purple">🏆 최고예요 · 🌟 멋져요 · 👍 잘했어요 · 💪 힘내요</span>
+      </div>
+      <div id="stuStampBoard" class="stamp-board-grid"></div>
+    </div>
+
+    <div class="card mt-20">
+      <div class="card-header">
+        <h3>4. 나의 최근 활동 & 별하람 PAY 내역</h3>
+        <span class="badge badge-gold" id="stuLogCountBadge">0건</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>체력활동 내용</th>
+              <th>수치</th>
+              <th>스탬프</th>
+              <th>적립 PAY</th>
+              <th>상세/메모</th>
+            </tr>
+          </thead>
+          <tbody id="stuRecentLogsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="student.js"></script>
+</body>
+
+</html>
